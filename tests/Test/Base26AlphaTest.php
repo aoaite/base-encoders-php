@@ -6,6 +6,8 @@ use Aoaite\BaseEncoders\Encoder;
 use Aoaite\BaseEncoders\Encoders\Base26AlphaEncoder;
 use Aoaite\BaseEncoders\Exceptions\CapacityExceededException;
 use Aoaite\BaseEncoders\Exceptions\InvalidInputException;
+use Aoaite\BaseEncoders\Symbol;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class Base26AlphaTest extends TestCase
@@ -42,5 +44,80 @@ class Base26AlphaTest extends TestCase
     {
         $this->expectException(CapacityExceededException::class);
         $this->encoder->encodeInt("750913540641059743650197535239");
+    }
+
+    public function test_encodes_largest_value_as_all_z(): void
+    {
+        $this->assertSame('ZZZZZZ', $this->encoder->encodeInt('308915775'));
+    }
+
+    public function test_rejects_input_equal_to_capacity(): void
+    {
+        $this->expectException(CapacityExceededException::class);
+        $this->encoder->encodeInt('308915776');
+    }
+
+    public function test_rejects_fractional_input(): void
+    {
+        $this->expectException(InvalidInputException::class);
+        $this->encoder->encodeInt('26.9');
+    }
+
+    public function test_decodes_known_values(): void
+    {
+        $this->assertSame('0', $this->encoder->decodeInt('AAAAAA'));
+        $this->assertSame('170459', $this->encoder->decodeInt('AAJSED'));
+        $this->assertSame('308915775', $this->encoder->decodeInt('ZZZZZZ'));
+    }
+
+    #[DataProvider('invalidEncodings')]
+    public function test_decoder_rejects_invalid_input(string $input): void
+    {
+        $this->expectException(InvalidInputException::class);
+        $this->encoder->decodeInt($input);
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function invalidEncodings(): array
+    {
+        return [
+            'lowercase' => ['aajsed'],
+            'symbol after Z' => ['AAAAA['],
+            'symbol before A' => ['AAAAA@'],
+            'multibyte symbol of matching byte length' => ['AAAAÄ'],
+            'too short' => ['AAAAA'],
+            'too long' => ['AAAAAAA'],
+        ];
+    }
+
+    public function test_ignores_global_bcmath_scale(): void
+    {
+        $previousScale = bcscale(4);
+
+        try {
+            $capacity = $this->encoder->getCapacity();
+            $encoded = $this->encoder->encodeInt(170459);
+            $decoded = $this->encoder->decodeInt('AAJSED');
+        } finally {
+            bcscale($previousScale);
+        }
+
+        $this->assertSame('308915776', $capacity);
+        $this->assertSame('AAJSED', $encoded);
+        $this->assertSame('170459', $decoded);
+    }
+
+    public function test_encodes_to_symbols_named_by_nato_spelling(): void
+    {
+        $this->assertEquals([
+            new Symbol('A', 'Alfa'),
+            new Symbol('A', 'Alfa'),
+            new Symbol('J', 'Juliett'),
+            new Symbol('S', 'Sierra'),
+            new Symbol('E', 'Echo'),
+            new Symbol('D', 'Delta'),
+        ], $this->encoder->encodeToSymbols(170459));
     }
 }
