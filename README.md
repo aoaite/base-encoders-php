@@ -27,20 +27,8 @@ first and uses these encoders to write them.
 
 You need PHP 8.0 or later with the `bcmath` extension.
 
-Tell Composer where the package is, in your project's `composer.json`:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/aoaite/base-encoders-php" }
-    ]
-}
-```
-
-Then:
-
 ```bash
-composer require aoaite/base-encoders-php:^1.1
+composer require aoaite/base-encoders-php
 ```
 
 ## Use
