@@ -2,7 +2,6 @@
 
 namespace Tests\Unit;
 
-use Aoaite\BaseEncoders\Encoder;
 use Aoaite\BaseEncoders\Encoders\Base26AlphaEncoder;
 use Aoaite\BaseEncoders\Exceptions\CapacityExceededException;
 use Aoaite\BaseEncoders\Exceptions\InvalidInputException;
@@ -12,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 class Base26AlphaTest extends TestCase
 {
-    protected Encoder $encoder;
+    protected Base26AlphaEncoder $encoder;
 
     protected function setUp(): void
     {

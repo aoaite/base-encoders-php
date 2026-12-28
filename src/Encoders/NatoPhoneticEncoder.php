@@ -55,6 +55,10 @@ class NatoPhoneticEncoder extends AlphabetEncoder
 
         $words = preg_split('/[^0-9A-Z]+/', str_replace('X-RAY', 'XRAY', $input), -1, PREG_SPLIT_NO_EMPTY);
 
+        if ($words === false) {
+            throw new InvalidInputException('Input cannot be split into words');
+        }
+
         return array_map(fn (string $word): string => $charactersByWord[$word] ?? $word, $words);
     }
 }

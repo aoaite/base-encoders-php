@@ -64,7 +64,7 @@ abstract class AlphabetEncoder extends FixedLenghtEncoder
     {
         $capacity = '1';
         for ($position = 0; $position < $this->length; $position++) {
-            $capacity = bcmul($capacity, $this->radixAt($position), 0);
+            $capacity = bcmul($capacity, (string) $this->radixAt($position), 0);
         }
         return $capacity;
     }
@@ -108,7 +108,7 @@ abstract class AlphabetEncoder extends FixedLenghtEncoder
     {
         $input = (string) $input;
 
-        if (preg_match('/\A-?\d+\z/', $input) !== 1) {
+        if (!self::isInteger($input)) {
             throw new InvalidInputException('Input is not an integer');
         }
 
@@ -122,7 +122,7 @@ abstract class AlphabetEncoder extends FixedLenghtEncoder
 
         $digits = [];
         for ($position = $this->length - 1; $position >= 0; $position--) {
-            $radix = $this->radixAt($position);
+            $radix = (string) $this->radixAt($position);
             $digits[] = intval(bcmod($input, $radix, 0));
             $input = bcdiv($input, $radix, 0);
         }
@@ -132,6 +132,7 @@ abstract class AlphabetEncoder extends FixedLenghtEncoder
 
     /**
      * @param list<int> $digits
+     * @return numeric-string
      */
     private function fromDigits(array $digits): string
     {
@@ -143,9 +144,17 @@ abstract class AlphabetEncoder extends FixedLenghtEncoder
                 throw new InvalidInputException('Input contains a character that is not allowed at this position');
             }
 
-            $result = bcadd(bcmul($result, $radix, 0), $digit, 0);
+            $result = bcadd(bcmul($result, (string) $radix, 0), (string) $digit, 0);
         }
         return $result;
+    }
+
+    /**
+     * @phpstan-assert-if-true numeric-string $value
+     */
+    private static function isInteger(string $value): bool
+    {
+        return preg_match('/\A-?\d+\z/', $value) === 1;
     }
 
     /**

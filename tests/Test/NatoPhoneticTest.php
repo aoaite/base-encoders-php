@@ -2,7 +2,6 @@
 
 namespace Tests\Unit;
 
-use Aoaite\BaseEncoders\Encoder;
 use Aoaite\BaseEncoders\Encoders\NatoPhoneticEncoder;
 use Aoaite\BaseEncoders\Exceptions\CapacityExceededException;
 use Aoaite\BaseEncoders\Exceptions\InvalidInputException;
@@ -12,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 
 class NatoPhoneticTest extends TestCase
 {
-    protected Encoder $encoder;
+    protected NatoPhoneticEncoder $encoder;
 
     protected function setUp(): void
     {

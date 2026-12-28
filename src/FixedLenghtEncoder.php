@@ -2,6 +2,8 @@
 
 namespace Aoaite\BaseEncoders;
 
+use LogicException;
+
 abstract class FixedLenghtEncoder implements Encoder
 {
     public function __construct(protected int $length) {}
@@ -11,6 +13,9 @@ abstract class FixedLenghtEncoder implements Encoder
         return $this->length;
     }
 
+    /**
+     * @return numeric-string
+     */
     public abstract function getCapacity(): string;
 
     /**
@@ -24,11 +29,16 @@ abstract class FixedLenghtEncoder implements Encoder
     {
         $characters = preg_split('//u', $this->encodeInt($input), -1, PREG_SPLIT_NO_EMPTY);
 
+        if ($characters === false) {
+            throw new LogicException('The encoder wrote text that is not valid UTF-8');
+        }
+
         return array_map(fn (string $character): Symbol => new Symbol($character, $character), $characters);
     }
 
     /**
      * @param list<Symbol|string> $symbols
+     * @return numeric-string
      */
     public function decodeSymbols(array $symbols): string
     {
