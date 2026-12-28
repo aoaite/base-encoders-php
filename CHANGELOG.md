@@ -10,8 +10,9 @@ To be released as 1.1.0. `Base26AlphaEncoder` writes the same texts as in 1.0.
 
 ### Added
 
-- Five encoders: `Base28UnambiguousEncoder`, `Base31UnambiguousEncoder`,
-  `Base64UrlEncoder`, `Base64EmojiEncoder` and `NatoPhoneticEncoder`.
+- Six encoders: `Base25NoVowelsEncoder`, `Base28UnambiguousEncoder`,
+  `Base31UnambiguousEncoder`, `Base64UrlEncoder`, `Base64EmojiEncoder` and
+  `NatoPhoneticEncoder`.
 - `encodeToSymbols()` and `decodeSymbols()` on every encoder: the text as a list
   of `Symbol`s, each with its character and a name to say aloud, and back.
 - `AlphabetEncoder`, to write an encoder of your own by listing its symbols.

@@ -64,6 +64,7 @@ All are in the namespace `Aoaite\BaseEncoders\Encoders`.
 
 | Class | Alphabet | Numbers in 6 symbols | Good for |
 |---|---|---|---|
+| `Base25NoVowelsEncoder` | that of `Base28UnambiguousEncoder` without A, E and U | 244,140,625 | the same, when no text may spell a word |
 | `Base26AlphaEncoder` | `A` to `Z`, capitals only | 308,915,776 | texts of letters alone |
 | `Base28UnambiguousEncoder` | digits and letters without 0, 1, B, I, L, O, S and Z | 481,890,304 | reading, typing and web addresses |
 | `Base31UnambiguousEncoder` | digits and small letters without 0, 1, i, l and o | 887,503,681 | web addresses, with room for more numbers |
@@ -73,9 +74,9 @@ All are in the namespace `Aoaite\BaseEncoders\Encoders`.
 
 Some of them do more:
 
-- **`Base28UnambiguousEncoder`** reads capitals and small letters alike. It
-  writes capitals; `new Base28UnambiguousEncoder(6, uppercase: false)` writes
-  small letters.
+- **`Base28UnambiguousEncoder`** and **`Base25NoVowelsEncoder`** read capitals
+  and small letters alike. They write capitals;
+  `new Base28UnambiguousEncoder(6, uppercase: false)` writes small letters.
 - **`Base64UrlEncoder`** never ends in `-` or `_`, because some programs leave
   a last `_` out when they turn an address into a link. So the last place has
   62 symbols rather than 64. `alphanumericEnd: false` turns that off, and
@@ -89,6 +90,12 @@ Some of them do more:
 
 The others read only what they write: `Base26AlphaEncoder` refuses small
 letters, for example.
+
+**A text can spell a word by chance, a rude one included.** Any one word of four
+letters turns up in about one of 205,000 texts of 6 symbols of
+`Base28UnambiguousEncoder`, if its letters are in the alphabet; one of three
+letters in about one of 5,500. `Base25NoVowelsEncoder` has no vowel but Y, so
+hardly any word can be written with it. Abbreviations still can.
 
 ### One symbol at a time
 
