@@ -19,6 +19,7 @@ To be released as 1.1.0. `Base26AlphaEncoder` writes the same texts as in 1.0.
 
 ### Changed
 
+- Requires PHP 8.4 or later. On an older PHP, Composer keeps installing 1.0.
 - `getCapacity()`, `decodeInt()` and `decodeSymbols()` are described as returning
   numeric strings, for projects that are analysed with PHPStan.
 - An installed package no longer contains the tests.
