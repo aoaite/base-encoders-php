@@ -33,6 +33,16 @@ class Base26AlphaTest extends TestCase
         $this->assertTrue($this->encoder->encodeInt(170460) == 'AAJSEE');
     }
 
+    public function test_uses_26_distinct_capital_letters(): void
+    {
+        $encoder = new Base26AlphaEncoder(1);
+
+        $symbols = array_map(fn (int $value): string => $encoder->encodeInt($value), range(0, 25));
+
+        $this->assertCount(26, array_unique($symbols));
+        $this->assertDoesNotMatchRegularExpression('/[^A-Z]/', implode('', $symbols));
+    }
+
     public function test_negative_input_exception(): void
     {
         $this->expectException(InvalidInputException::class);

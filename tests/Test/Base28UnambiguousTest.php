@@ -28,11 +28,13 @@ class Base28UnambiguousTest extends TestCase
         $this->assertSame('YYYYYY', $this->encoder->encodeInt('481890303'));
     }
 
-    public function test_encodes_lowercase_when_requested(): void
+    public function test_encodes_lowercase_when_requested_and_decodes_either_case(): void
     {
         $encoder = new Base28UnambiguousEncoder(6, uppercase: false);
 
         $this->assertSame('222jqw', $encoder->encodeInt(12345));
+        $this->assertSame('12345', $encoder->decodeInt('222jqw'));
+        $this->assertSame('12345', $encoder->decodeInt('222JQW'));
     }
 
     public function test_decodes_known_values(): void
@@ -48,14 +50,26 @@ class Base28UnambiguousTest extends TestCase
         $this->assertSame('12345', $this->encoder->decodeInt('222JqW'));
     }
 
-    public function test_uses_28_distinct_symbols_without_look_alikes_in_either_case(): void
+    #[DataProvider('cases')]
+    public function test_uses_28_distinct_symbols_without_look_alikes_in_either_case(bool $uppercase): void
     {
-        $encoder = new Base28UnambiguousEncoder(1);
+        $encoder = new Base28UnambiguousEncoder(1, $uppercase);
 
         $symbols = array_map(fn (int $value): string => $encoder->encodeInt($value), range(0, 27));
 
         $this->assertCount(28, array_unique($symbols));
-        $this->assertDoesNotMatchRegularExpression('/[01ILOBSZ]|[^A-Z0-9]/', implode('', $symbols));
+        $this->assertDoesNotMatchRegularExpression('/[01ILOBSZ]|[^A-Z0-9]/', strtoupper(implode('', $symbols)));
+    }
+
+    /**
+     * @return array<string, array{bool}>
+     */
+    public static function cases(): array
+    {
+        return [
+            'uppercase' => [true],
+            'lowercase' => [false],
+        ];
     }
 
     public function test_rejects_input_equal_to_capacity(): void

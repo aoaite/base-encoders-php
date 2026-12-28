@@ -26,6 +26,16 @@ class NatoPhoneticTest extends TestCase
         $this->assertSame('Zulu Zulu Zulu Zulu', $this->encoder->encodeInt(1679615));
     }
 
+    public function test_uses_36_distinct_characters_and_words(): void
+    {
+        $encoder = new NatoPhoneticEncoder(1);
+
+        $symbols = array_map(fn (int $value): Symbol => $encoder->encodeToSymbols($value)[0], range(0, 35));
+
+        $this->assertCount(36, array_unique(array_map(fn (Symbol $symbol): string => $symbol->getCharacter(), $symbols)));
+        $this->assertCount(36, array_unique(array_map(fn (Symbol $symbol): string => $symbol->getName(), $symbols)));
+    }
+
     public function test_joins_words_with_a_custom_separator(): void
     {
         $encoder = new NatoPhoneticEncoder(4, separator: '-');
@@ -63,9 +73,11 @@ class NatoPhoneticTest extends TestCase
             'dash separator' => ['Zero-Nine-India-X-ray', '12345'],
             'mixed separators and padding' => [' ZERO, nine / India.Xray ', '12345'],
             'radio pronunciations' => ['Zero Niner India Xray', '12345'],
+            'more radio pronunciations and Whisky' => ['Whisky Tree Fower Fife', '1497029'],
             'common spellings' => ['Juliet Alpha Zero Zero', '899424'],
             'single characters' => ['J A 0 0', '899424'],
             'characters only' => ['ja00', '899424'],
+            'characters only, padded' => [' ja00 ', '899424'],
         ];
     }
 
