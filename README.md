@@ -167,7 +167,8 @@ instead. Its name is misspelled, and stays so in 1.x because projects use it.
 
 `Base26AlphaEncoder` writes the same texts as before, and encoders you wrote
 for 1.0 keep working. It now refuses what it used to misread: small letters,
-texts of the wrong length, and numbers that are not whole.
+texts of the wrong length, and numbers that are not whole. The
+[changelog](CHANGELOG.md) lists every change.
 
 ## Licence
 

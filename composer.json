@@ -1,6 +1,16 @@
 {
     "name": "aoaite/base-encoders-php",
     "description": "Custom encoders and decoders",
+    "keywords": [
+        "encoder",
+        "decoder",
+        "id",
+        "short-code",
+        "base64url",
+        "emoji",
+        "nato-alphabet",
+        "aoaite"
+    ],
     "type": "library",
     "require": {
         "php": "^8.0",
