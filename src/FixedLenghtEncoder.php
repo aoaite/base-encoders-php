@@ -2,11 +2,17 @@
 
 namespace Aoaite\BaseEncoders;
 
+use Aoaite\BaseEncoders\Exceptions\InvalidInputException;
 use LogicException;
 
 abstract class FixedLenghtEncoder implements Encoder
 {
-    public function __construct(protected int $length) {}
+    public function __construct(protected int $length)
+    {
+        if ($length < 1) {
+            throw new InvalidInputException('Length must be at least 1');
+        }
+    }
 
     public function getLength(): int
     {

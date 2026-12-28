@@ -118,7 +118,7 @@ Both exceptions are in the namespace `Aoaite\BaseEncoders\Exceptions`.
 
 | Exception | When |
 |---|---|
-| `InvalidInputException` | the number is negative or not whole; the text has the wrong length or a character outside the alphabet |
+| `InvalidInputException` | the number is negative, or a string that is not a whole number; the text has the wrong length or a character outside the alphabet; the encoder is made with a length below 1 |
 | `CapacityExceededException` | the number is too large for the length |
 
 A mistyped text is only noticed when it can't be a text of this encoder at all.

@@ -32,6 +32,8 @@ To be released as 1.1.0. `Base26AlphaEncoder` writes the same texts as in 1.0.
   one letter too long.
 - `encodeInt()` refuses strings that are not whole numbers, such as `'26.9'`. 1.0
   dropped what came after the point.
+- A length below 1 is refused when the encoder is made. No number can be written in
+  it.
 - A scale set with `bcscale()` elsewhere in the application no longer changes the
   results.
 
