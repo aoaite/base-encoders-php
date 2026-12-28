@@ -1,6 +1,6 @@
 {
     "name": "aoaite/base-encoders-php",
-    "description": "Custom encoders and decoders",
+    "description": "Writes whole numbers, such as ids, as short texts of a fixed length that people can read, say and type, and reads them back.",
     "keywords": [
         "encoder",
         "decoder",

@@ -44,7 +44,9 @@ $encoder->decodeInt('222JQW'); // '12345'
 
 `decodeInt()` returns the number as a string, because a long text can hold a
 number larger than PHP's integers. For the same reason, `encodeInt()` takes an
-integer or a string of digits.
+integer or a string of digits. Never give it a float: PHP itself cuts `5.5` to 5
+before the encoder sees it, with no more than a deprecation notice, and you get
+the text of 5.
 
 ### How many numbers fit
 
@@ -131,6 +133,10 @@ Both exceptions are in the namespace `Aoaite\BaseEncoders\Exceptions`.
 A mistyped text is only noticed when it can't be a text of this encoder at all.
 `222JQX` instead of `222JQW` is simply another number. There is no check digit.
 
+A text is split into its symbols before they are counted. One of several million
+characters, which a form can send, may use up PHP's memory before it is refused,
+so check the length of what a form sends before you decode it.
+
 ## Write your own encoder
 
 Extend `AlphabetEncoder` and list your symbols in order, the one for 0 first.
@@ -160,9 +166,12 @@ $compass->decodeInt('NESW'); // '27'
 ```
 
 Every symbol needs a character of its own, and that character must be a single
-Unicode code point, as texts are split at each one. To accept more than you
-write, such as small letters, override `tokenize()`; `Base28UnambiguousEncoder`
-does it in one line.
+Unicode code point, as texts are split at each one. **Neither is checked:** with
+a character listed twice, a text can lead back to another number. Test your
+alphabet once, as the tests of this package do for theirs.
+
+To accept more than you write, such as small letters, override `tokenize()`;
+`Base28UnambiguousEncoder` does it in one line.
 
 Once texts are in use, don't add, remove or reorder symbols: every text already
 given out would then mean another number.
@@ -174,7 +183,7 @@ instead. Its name is misspelled, and stays so in 1.x because projects use it.
 
 `Base26AlphaEncoder` writes the same texts as before, and encoders you wrote
 for 1.0 keep working. It now refuses what it used to misread: small letters,
-texts of the wrong length, and numbers that are not whole. The
+texts of the wrong length, and strings that are not whole numbers. The
 [changelog](CHANGELOG.md) lists every change.
 
 ## Licence
