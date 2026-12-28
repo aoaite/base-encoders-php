@@ -66,7 +66,7 @@ All are in the namespace `Aoaite\BaseEncoders\Encoders`.
 
 | Class | Alphabet | Numbers in 6 symbols | Good for |
 |---|---|---|---|
-| `Base25NoVowelsEncoder` | that of `Base28UnambiguousEncoder` without A, E and U | 244,140,625 | the same, when no text may spell a word |
+| `Base25NoVowelsEncoder` | that of `Base28UnambiguousEncoder` without A, E and U | 244,140,625 | reading, typing and web addresses, with hardly a word by chance |
 | `Base26AlphaEncoder` | `A` to `Z`, capitals only | 308,915,776 | texts of letters alone |
 | `Base28UnambiguousEncoder` | digits and letters without 0, 1, B, I, L, O, S and Z | 481,890,304 | reading, typing and web addresses |
 | `Base31UnambiguousEncoder` | digits and small letters without 0, 1, i, l and o | 887,503,681 | web addresses, with room for more numbers |
