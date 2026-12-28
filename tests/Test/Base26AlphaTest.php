@@ -19,7 +19,7 @@ class Base26AlphaTest extends TestCase
         $this->encoder = new Base26AlphaEncoder(6);
     }
 
-    public function test_lenght(): void
+    public function test_length(): void
     {
         $this->assertEquals(strlen($this->encoder->encodeInt(0)), 6);
     }

@@ -6,7 +6,8 @@ use Aoaite\BaseEncoders\AlphabetEncoder;
 use Aoaite\BaseEncoders\NatoAlphabet;
 
 /**
- * Letters and digits without look-alikes in either case: 0/O, 1/I/L, 2/Z, 5/S and 8/B are left out.
+ * Letters and digits without look-alikes in either case: 0, O, 1, I and L are left out, and so are Z, S and B, which look
+ * like the 2, 5 and 8 that are in the alphabet.
  *
  * Encodes in uppercase unless told otherwise and decodes either case. Symbols are named by their NATO spelling.
  */
