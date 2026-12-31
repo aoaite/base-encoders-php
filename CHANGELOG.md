@@ -4,9 +4,9 @@ What changes in `aoaite/base-encoders-php` from one version to the next, in the
 form of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the versions
 follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-31
 
-To be released as 1.1.0. `Base26AlphaEncoder` writes the same texts as in 1.0.
+`Base26AlphaEncoder` writes the same texts as in 1.0.
 
 ### Added
 
