@@ -82,7 +82,7 @@ Some of them do more:
 - **`Base64UrlEncoder`** never ends in `-` or `_`, because some programs leave
   a last `_` out when they turn an address into a link. So the last place has
   62 symbols rather than 64. `alphanumericEnd: false` turns that off, and
-  changes every text.
+  changes the text of every number above 61.
 - **`NatoPhoneticEncoder`** reads the words in any case, with any separator and
   in their common spellings ("Alpha", "Juliet", "Niner"), and the bare
   characters too (`09IX`). `separator: '-'` changes what it writes between the

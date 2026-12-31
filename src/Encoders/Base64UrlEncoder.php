@@ -8,8 +8,8 @@ use Aoaite\BaseEncoders\Symbol;
 /**
  * Case-sensitive digits from the RFC 4648 base64url alphabet, safe unencoded in URL paths and query strings.
  *
- * By default the last character is a letter or digit, because link detection (e.g. GitHub Markdown)
- * drops a trailing "_" from pasted URLs. That position then has 62 symbols instead of 64.
+ * By default the last character is a letter or digit, because some programs drop a trailing "_"
+ * when they turn a pasted URL into a link. That position then has 62 symbols instead of 64.
  */
 class Base64UrlEncoder extends AlphabetEncoder
 {
