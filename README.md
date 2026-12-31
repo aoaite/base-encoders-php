@@ -170,6 +170,33 @@ Unicode code point, as texts are split at each one. **Neither is checked:** with
 a character listed twice, a text can lead back to another number. Test your
 alphabet once, as the tests of this package do for theirs.
 
+If your symbols are letters and digits, `NatoAlphabet::symbols()` lists them for
+you, each named by the word used on the radio:
+
+```php
+use Aoaite\BaseEncoders\AlphabetEncoder;
+use Aoaite\BaseEncoders\NatoAlphabet;
+
+class HexEncoder extends AlphabetEncoder
+{
+    protected function buildAlphabet(): array
+    {
+        return NatoAlphabet::symbols('0123456789ABCDEF');
+    }
+}
+
+$hex = new HexEncoder(4);
+
+$hex->encodeInt(48879); // 'BEEF'
+
+// encodeToSymbols(48879) names them Bravo, Echo, Echo, Foxtrot
+```
+
+It knows the letters A to Z, as capitals or small letters, and the digits 0 to 9.
+Any other character is refused with an `InvalidInputException`. The alphabet is
+built when the encoder is first used, so you see that with the first number you
+encode, not when you make the encoder.
+
 To accept more than you write, such as small letters, override `tokenize()`;
 `Base28UnambiguousEncoder` does it in one line.
 

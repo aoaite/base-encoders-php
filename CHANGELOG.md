@@ -16,6 +16,8 @@ To be released as 1.1.0. `Base26AlphaEncoder` writes the same texts as in 1.0.
 - `encodeToSymbols()` and `decodeSymbols()` on every encoder: the text as a list
   of `Symbol`s, each with its character and a name to say aloud, and back.
 - `AlphabetEncoder`, to write an encoder of your own by listing its symbols.
+- `NatoAlphabet::symbols()`, which lists letters and digits for such an encoder,
+  each named by the word used on the radio.
 - A README, the MIT licence file and this changelog.
 
 ### Changed

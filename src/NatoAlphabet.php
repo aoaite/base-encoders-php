@@ -2,6 +2,8 @@
 
 namespace Aoaite\BaseEncoders;
 
+use Aoaite\BaseEncoders\Exceptions\InvalidInputException;
+
 /**
  * Names letters and digits by their NATO/ICAO spelling.
  */
@@ -19,10 +21,25 @@ class NatoAlphabet
     ];
 
     /**
+     * One symbol for each character, named by its word. A letter keeps the case it is given in.
+     *
      * @return list<Symbol>
+     *
+     * @throws InvalidInputException when a character is neither a letter from A to Z nor a digit
      */
     public static function symbols(string $characters): array
     {
-        return array_map(fn (string $character): Symbol => new Symbol($character, self::words[strtoupper($character)]), str_split($characters));
+        $symbols = [];
+        foreach (str_split($characters) as $character) {
+            $word = self::words[strtoupper($character)] ?? null;
+
+            if ($word === null) {
+                throw new InvalidInputException('A character has no NATO word');
+            }
+
+            $symbols[] = new Symbol($character, $word);
+        }
+
+        return $symbols;
     }
 }
